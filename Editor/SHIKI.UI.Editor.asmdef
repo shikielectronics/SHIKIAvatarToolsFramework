@@ -1,0 +1,9 @@
+{
+  "name": "SHIKI.UI.Editor",
+  "rootNamespace": "SHIKI.UI",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false
+}

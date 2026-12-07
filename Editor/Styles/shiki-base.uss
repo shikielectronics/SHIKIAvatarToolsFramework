@@ -1,0 +1,55 @@
+.shiki-panel {
+    background-color: var(--shiki-color-bg);
+    color: var(--shiki-color-fg);
+    font-size: var(--shiki-font-size-3);
+}
+
+Label {
+    color: var(--shiki-color-fg);
+}
+
+:focus {
+    border-width: 2px;
+    border-color: var(--shiki-color-focus);
+}
+
+/* Pointer activation must not leave focus rings behind (CSS :focus-visible behaviour).
+   ShikiPanel toggles the mode class on the panel root from pointer and keyboard input.
+   These rules restore each control's non-focused border so nothing shifts. */
+.shiki--pointer-input .shiki-button:focus { border-width: 1px; border-color: var(--shiki-color-border); padding: 0 var(--shiki-button-padding-md); }
+.shiki--pointer-input .shiki-button--ghost:focus,
+.shiki--pointer-input .shiki-button--primary:focus { border-color: transparent; }
+.shiki--pointer-input .shiki-button--destructive:focus { border-color: var(--shiki-color-border); }
+.shiki--pointer-input .shiki-button--sm:focus { padding: 0 var(--shiki-button-padding-sm); }
+.shiki--pointer-input .shiki-button--lg:focus { padding: 0 var(--shiki-button-padding-lg); }
+.shiki--pointer-input .shiki-button--primary:focus .shiki-button__focus-ring { display: none; }
+.shiki--pointer-input .shiki-icon-button:focus { border-width: 1px; border-color: transparent; }
+/* The input-mode class lives on the panel root, so it can never follow .shiki-sidebar. */
+.shiki--pointer-input .shiki-sidebar__item:focus { border-width: 1px; border-color: transparent; }
+.shiki--pointer-input .shiki-segmented:focus { border-width: 2px; border-color: var(--shiki-color-border); }
+.shiki--pointer-input .shiki-select:focus { border-width: 1px; border-color: var(--shiki-color-input-border); }
+.shiki--pointer-input .shiki-select__option:focus { border-width: 2px; border-color: transparent; }
+.shiki--pointer-input .shiki-accordion__header:focus,
+.shiki--pointer-input .shiki-switch:focus,
+.shiki--pointer-input .shiki-checkbox:focus,
+.shiki--pointer-input .shiki-slider__range:focus { border-color: transparent; }
+.shiki--pointer-input .shiki-status-bar__issue:focus { border-width: 0; border-color: transparent; padding: 0 7px; }
+
+TextField,
+DropdownField,
+TextField > .unity-base-field__input,
+DropdownField > .unity-base-field__input {
+    border-top-color: var(--shiki-color-input-border);
+    border-right-color: var(--shiki-color-input-border);
+    border-bottom-color: var(--shiki-color-input-border);
+    border-left-color: var(--shiki-color-input-border);
+}
+
+.shiki-logo {
+    color: var(--shiki-color-fg);
+}
+
+.shiki-reduce-motion,
+.shiki-reduce-motion * {
+    transition-duration: 0ms;
+}

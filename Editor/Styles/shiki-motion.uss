@@ -1,0 +1,92 @@
+/* SHIKI UI motion and finish layer. Loaded after shiki-components.uss.
+   Only transition-driven state changes and small texture tweaks live here; USS in Unity 2022.3 has no
+   @keyframes, so looping effects are drawn by ShikiBorderBeam / ShikiAmbientBackground in C#.
+   Layout (size, padding, margin, border widths) is intentionally never touched. */
+
+/* ---- Buttons: lift on hover, press on active ---- */
+.shiki-button {
+    transition-property: background-color, border-color, color, translate, scale;
+    transition-duration: var(--shiki-duration-lift);
+    transition-timing-function: ease-out;
+}
+.shiki-button:hover { translate: 0 -1px; }
+.shiki-button--ghost:hover { translate: 0 0; }
+.shiki-button:active { translate: 0 1px; scale: 0.985 0.985; transition-duration: 60ms; }
+.shiki-button:disabled:hover,
+.shiki-button--disabled:hover { translate: 0 0; }
+/* The loading state is not clickable; keep it flat. */
+.shiki-button--loading:hover { translate: 0 0; }
+
+.shiki-icon-button__icon {
+    transition-property: scale, translate;
+    transition-duration: var(--shiki-duration-lift);
+    transition-timing-function: ease-out;
+}
+.shiki-icon-button:hover .shiki-icon-button__icon { scale: 1.12 1.12; }
+.shiki-icon-button:active .shiki-icon-button__icon { scale: 0.92 0.92; }
+.shiki-icon-button:disabled:hover .shiki-icon-button__icon { scale: 1 1; }
+
+.shiki-badge {
+    transition-property: background-color, color, border-color;
+    transition-duration: var(--shiki-duration-base);
+    transition-timing-function: ease-out;
+}
+
+/* ---- Sidebar: color and label glide; the selection bar grows in instead of popping ---- */
+.shiki-sidebar .shiki-sidebar__item {
+    transition-property: background-color, border-color;
+    transition-duration: var(--shiki-duration-base);
+    transition-timing-function: ease-out;
+}
+.shiki-sidebar__label {
+    transition-property: color, translate;
+    transition-duration: var(--shiki-duration-base);
+    transition-timing-function: ease-out;
+}
+.shiki-sidebar .shiki-sidebar__item:hover .shiki-sidebar__label { translate: 2px 0; }
+.shiki-sidebar .shiki-sidebar__item--selected .shiki-sidebar__label { translate: 0 0; }
+.shiki-sidebar--collapsed .shiki-sidebar__item:hover .shiki-sidebar__label { translate: 0 0; }
+
+.shiki-sidebar__selection-bar {
+    display: flex;
+    opacity: 0;
+    scale: 1 0.3;
+    transition-property: opacity, scale;
+    transition-duration: var(--shiki-duration-slow);
+    transition-timing-function: ease-out;
+}
+.shiki-sidebar__item--selected .shiki-sidebar__selection-bar { opacity: 1; scale: 1 1; }
+
+/* ---- Cards: opt-in hover response (ShikiCard.Interactive) ---- */
+.shiki-card--interactive {
+    transition-property: border-color, background-color, translate;
+    transition-duration: var(--shiki-duration-lift);
+    transition-timing-function: ease-out;
+}
+.shiki-card--interactive:hover {
+    background-color: var(--shiki-color-raised);
+    border-color: var(--shiki-color-border-strong);
+    translate: 0 -1px;
+}
+.shiki-card--interactive:active { translate: 0 0; }
+
+/* ---- Finish: raised surfaces catch a little light on their top edge ---- */
+.shiki-card,
+.shiki-toast,
+.shiki-dialog__surface { border-top-color: var(--shiki-color-edge-highlight); }
+.shiki-card--interactive:hover { border-top-color: var(--shiki-color-border-strong); }
+
+/* ---- Beam and ambient overlays never take part in layout or input ---- */
+.shiki-border-beam,
+.shiki-ambient-background { position: absolute; }
+
+/* ---- Reduce Motion: no lifts, no scale; colors still change (instantly) ---- */
+.shiki-reduce-motion .shiki-button:hover,
+.shiki-reduce-motion .shiki-button:active,
+.shiki-reduce-motion .shiki-card--interactive:hover { translate: 0 0; scale: 1 1; }
+.shiki-reduce-motion .shiki-icon-button:hover .shiki-icon-button__icon,
+.shiki-reduce-motion .shiki-icon-button:active .shiki-icon-button__icon { scale: 1 1; }
+.shiki-reduce-motion .shiki-sidebar .shiki-sidebar__item:hover .shiki-sidebar__label { translate: 0 0; }
+.shiki-reduce-motion .shiki-sidebar__selection-bar { scale: 1 1; }
+.shiki-reduce-motion,
+.shiki-reduce-motion * { transition-duration: 0ms; }

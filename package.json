@@ -1,0 +1,14 @@
+{
+  "name": "com.shiki.avatar-tools-framework",
+  "version": "1.0.0-beta.1",
+  "displayName": "SHIKI Avatar Tools Framework",
+  "description": "Shared foundation used by every SHIKI Avatar Tools product: the UI Toolkit design system, components, icons, animation utilities, and other common infrastructure.",
+  "unity": "2022.3",
+  "author": {
+    "name": "zukki",
+    "email": "shiki.electronics.zukki@gmail.com"
+  },
+  "dependencies": {},
+  "license": "MIT",
+  "url": "https://github.com/shikielectronics/SHIKIAvatarToolsFramework/releases/download/v1.0.0-beta.1/com.shiki.avatar-tools-framework-1.0.0-beta.1.zip"
+}

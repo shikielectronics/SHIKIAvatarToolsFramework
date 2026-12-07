@@ -1,0 +1,119 @@
+/* Shared SHIKI UI tokens. Keep theme values aligned with Plans/ui_mockup~/index.html. */
+.shiki-theme-dark {
+    --shiki-color-bg: #1c1c1f;
+    --shiki-color-surface: #232327;
+    --shiki-color-surface-2: #2a2a2f;
+    --shiki-color-raised: #303036;
+    --shiki-color-border: #36363c;
+    --shiki-color-border-strong: #46464e;
+    --shiki-color-fg: #ececef;
+    --shiki-color-fg-muted: #a0a0aa;
+    --shiki-color-fg-subtle: #96969f;
+    --shiki-color-input-border: #74747f;
+    --shiki-color-accent: #ececef;
+    --shiki-color-accent-hover: #ffffff;
+    --shiki-color-accent-fg: #18181b;
+    --shiki-color-accent-soft: rgba(255, 255, 255, 0.07);
+    --shiki-color-success: #4ec98a;
+    --shiki-color-success-soft: rgba(78, 201, 138, 0.13);
+    --shiki-color-warning: #e8b04a;
+    --shiki-color-warning-soft: rgba(232, 176, 74, 0.13);
+    --shiki-color-danger: #f47f7f;
+    --shiki-color-danger-soft: rgba(244, 127, 127, 0.13);
+    --shiki-color-danger-hover: rgba(244, 127, 127, 0.20);
+    --shiki-color-focus: #d4d4d8;
+    --shiki-color-selection: rgba(236, 236, 239, 0.26);
+    --shiki-color-scrim: rgba(0, 0, 0, 0.55);
+    /* Motion accents: used only by ShikiBorderBeam / ShikiAmbientBackground. */
+    --shiki-color-beam-from: #6fb7ff;
+    --shiki-color-beam-to: #c8a2ff;
+    /* Top edge catches a little light on raised surfaces. */
+    --shiki-color-edge-highlight: rgba(255, 255, 255, 0.11);
+}
+
+.shiki-theme-light {
+    --shiki-color-bg: #f4f4f6;
+    --shiki-color-surface: #ffffff;
+    --shiki-color-surface-2: #f7f7f9;
+    --shiki-color-raised: #ffffff;
+    --shiki-color-border: #e2e2e7;
+    --shiki-color-border-strong: #cdcdd5;
+    --shiki-color-fg: #18181b;
+    --shiki-color-fg-muted: #5b5b66;
+    --shiki-color-fg-subtle: #6b6b76;
+    --shiki-color-input-border: #85858f;
+    --shiki-color-accent: #18181b;
+    --shiki-color-accent-hover: #303036;
+    --shiki-color-accent-fg: #ffffff;
+    --shiki-color-accent-soft: rgba(24, 24, 27, 0.06);
+    --shiki-color-success: #177a48;
+    --shiki-color-success-soft: rgba(23, 122, 72, 0.10);
+    --shiki-color-warning: #8a5a06;
+    --shiki-color-warning-soft: rgba(138, 90, 6, 0.10);
+    --shiki-color-danger: #b3302f;
+    --shiki-color-danger-soft: rgba(179, 48, 47, 0.10);
+    --shiki-color-danger-hover: rgba(179, 48, 47, 0.16);
+    --shiki-color-focus: #18181b;
+    --shiki-color-selection: rgba(24, 24, 27, 0.18);
+    --shiki-color-scrim: rgba(24, 24, 27, 0.36);
+    --shiki-color-beam-from: #2f7de1;
+    --shiki-color-beam-to: #8a5cf0;
+    --shiki-color-edge-highlight: #e2e2e7;
+}
+
+/* Spacing, radius, typography, and timing tokens are shared by both themes. */
+.shiki-theme-dark,
+.shiki-theme-light {
+    --shiki-space-1: 4px;
+    --shiki-space-2: 8px;
+    --shiki-space-3: 12px;
+    --shiki-space-4: 16px;
+    --shiki-space-5: 20px;
+    --shiki-space-6: 24px;
+    --shiki-space-7: 28px;
+    --shiki-space-8: 32px;
+    --shiki-radius-sm: 6px;
+    --shiki-radius-field: 7px;
+    --shiki-radius-md: 8px;
+    --shiki-radius-lg: 10px;
+    --shiki-radius-full: 999px;
+    --shiki-target-sm: 24px;
+    --shiki-control-sm: 28px;
+    --shiki-control-field: 30px;
+    --shiki-control-md: 32px;
+    --shiki-control-lg: 38px;
+    --shiki-badge-height: 20px;
+    --shiki-slider-thumb: 14px;
+    --shiki-slider-thumb-offset: -7px;
+    --shiki-slider-ring-offset-x: -3px;
+    --shiki-slider-ring-offset-y: -10px;
+    --shiki-sidebar-width: 208px;
+    --shiki-sidebar-icon-width: 56px;
+    --shiki-sidebar-selection-width: 3px;
+    --shiki-status-progress-width: 80px;
+    --shiki-toast-width: 340px;
+    --shiki-dialog-width: 440px;
+    --shiki-logo-width: 52px;
+    --shiki-logo-height: 18px;
+    --shiki-gallery-shell-height: 630px;
+    --shiki-gallery-table-height: 340px;
+    --shiki-inline-gap: 6px;
+    --shiki-button-padding-sm: 10px;
+    --shiki-button-padding-md: 14px;
+    --shiki-button-padding-lg: 18px;
+    /* Reserve the same horizontal space when the border grows from one to two pixels. */
+    --shiki-button-padding-sm-focus: 9px;
+    --shiki-button-padding-md-focus: 13px;
+    --shiki-button-padding-lg-focus: 17px;
+    --shiki-field-padding: 10px;
+    --shiki-field-padding-focus: 9px;
+    --shiki-font-size-1: 11px;
+    --shiki-font-size-2: 12px;
+    --shiki-font-size-3: 13px;
+    --shiki-font-size-4: 15px;
+    --shiki-font-size-5: 18px;
+    --shiki-duration-fast: 120ms;
+    --shiki-duration-base: 180ms;
+    --shiki-duration-slow: 250ms;
+    --shiki-duration-lift: 140ms;
+}
