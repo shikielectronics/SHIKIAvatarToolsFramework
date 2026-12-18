@@ -3,7 +3,7 @@
 SHIKI™ Avatar Tools の各ツール（Avatar Transmute、Avatar Dynamics Optimizer など）が共通で使う、Unity Editor 向けの基盤パッケージです。単体ではメニューやウィンドウを追加しません。各ツールの依存パッケージとして、VCC が自動で導入します。
 The shared foundation package for SHIKI™ Avatar Tools. It adds no menus or windows by itself, and VCC installs it automatically as a dependency. (English summary below.)
 
-> **β版（1.0.0-beta.1）です。**
+> **β版（1.0.0-beta.2）です。**
 
 ## 内容
 
